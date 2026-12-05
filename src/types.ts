@@ -163,6 +163,14 @@ export interface ProviderInfo {
   configured: boolean;
 }
 
+export interface AuthUser {
+  provider: string;
+  id: string;
+  email: string | null;
+  name: string | null;
+  picture: string | null;
+}
+
 export interface AppSettings {
   showAiAvatar: boolean;
   voiceCommentary: boolean;
