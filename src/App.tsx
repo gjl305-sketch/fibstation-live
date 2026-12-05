@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
+import { AuthProvider } from './context/AuthContext';
+import { AuthButton } from './components/AuthButton';
 import { BubbleUniverseModal } from './components/OrbitalNav';
 import { LivingCandlestickChart } from './components/LivingCandlestickChart';
 import { ResilientImage } from './components/ResilientImage';
@@ -169,6 +171,9 @@ const AppShell: React.FC = () => {
       {route === 'profile' && <UserProfileView />}
       {route === 'settings' && <SettingsView />}
 
+      <div className="fixed top-4 right-4 z-50 pointer-events-none">
+        <AuthButton />
+      </div>
       <BubbleUniverseModal />
       <MediaReplayModal />
       <ToastStack />
@@ -179,7 +184,9 @@ const AppShell: React.FC = () => {
 export default function App() {
   return (
     <AppProvider>
-      <AppShell />
+      <AuthProvider>
+        <AppShell />
+      </AuthProvider>
     </AppProvider>
   );
 }

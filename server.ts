@@ -14,6 +14,7 @@ import {
   type DebateRequest,
   type AskRequest,
 } from './server/providers/aiProvider.ts';
+import { registerAuthRoutes } from './server/auth.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -23,6 +24,9 @@ async function startServer() {
   const PORT = Number(process.env.PORT) || 3000;
 
   app.use(express.json({ limit: '1mb' }));
+
+  // OAuth sign-on (Google today; provider-agnostic — see server/auth.ts)
+  registerAuthRoutes(app);
 
   // Provider-agnostic registry metadata
   app.get('/api/providers', (_req, res) => {
