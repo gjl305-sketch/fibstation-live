@@ -1,0 +1,6 @@
+{
+  "name": "Fib Station Live",
+  "description": "Interactive Living Chart Theater with multi-agent AI market presenters, live community debates, creator studio broadcasting, and provider-agnostic market analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

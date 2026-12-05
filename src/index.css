@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Color Palette — Stitch Fib Station Live Design System */
+  --color-primary: #4EDEA3;
+  --color-on-primary: #003824;
+  --color-primary-container: #10B981;
+  --color-on-primary-container: #002B1B;
+
+  --color-secondary: #CEBDFF;
+  --color-on-secondary: #381385;
+  --color-secondary-container: #4F319C;
+  --color-on-secondary-container: #E8DDFF;
+
+  --color-tertiary: #FFB3AF;
+  --color-on-tertiary: #650911;
+  --color-tertiary-container: #842225;
+  --color-on-tertiary-container: #FFDAD7;
+
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+
+  --color-background: #0F131C;
+  --color-on-background: #DFE2EF;
+  --color-surface: #0F131C;
+  --color-surface-dim: #0A0E17;
+  --color-surface-bright: #353943;
+  --color-surface-container-lowest: #0A0E17;
+  --color-surface-container-low: #181B25;
+  --color-surface-container: #1C2029;
+  --color-surface-container-high: #262A34;
+  --color-surface-container-highest: #31353F;
+  --color-on-surface: #DFE2EF;
+  --color-surface-variant: #2C303A;
+  --color-on-surface-variant: #A8ABB7;
+
+  --color-outline: #737782;
+  --color-outline-variant: #31353F;
+  --color-inverse-surface: #DFE2EF;
+  --color-inverse-on-surface: #181B25;
+  --color-inverse-primary: #006C49;
+
+  --color-bullish: #10B981;
+  --color-bearish: #F43F5E;
+  --color-live-red: #EF4444;
+  --color-fib-gold: #FBBF24;
+
+  /* Border Radii */
+  --radius-sm: 8px;
+  --radius-DEFAULT: 16px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Spacing Gutters */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 16px;
+
+  /* Font Families */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Space Grotesk", sans-serif;
+  --font-body: "Ubuntu", sans-serif;
+  --font-label: "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* Type Scale */
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 46px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.4px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.3px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 22px;
+  --text-headline-lg-mobile--line-height: 28px;
+  --text-headline-lg-mobile--letter-spacing: -0.2px;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--letter-spacing: -0.1px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.2px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-lg: 20px;
+  --text-mono-lg--line-height: 24px;
+  --text-mono-lg--letter-spacing: -0.3px;
+  --text-mono-lg--font-weight: 700;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0px;
+  --text-mono-sm--font-weight: 400;
+
+  /* Motion */
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 260ms;
+  --transition-duration-surface-exit: 180ms;
+  --transition-duration-reaction-float: 1800ms;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@keyframes floatUp {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-6px) scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes reactionRise {
+  0% {
+    transform: translateY(12px) scale(0.92);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-28px) scale(1.03);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-48px) scale(0.98);
+    opacity: 0;
+  }
+}
+
+.animate-float-reaction {
+  animation: floatUp 1800ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-reaction-rise {
+  animation: reactionRise 1800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reduced-motion .animate-float-reaction,
+.reduced-motion .animate-reaction-rise {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-reaction,
+  .animate-reaction-rise {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars for dark studio panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #31353F;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #737782;
+}

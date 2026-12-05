@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings &amp; Connected Services — Fib Station Live</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="53e85d30129baf12===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002B1B',
+        'secondary': '#CEBDFF',
+        'on-secondary': '#381385',
+        'secondary-container': '#4F319C',
+        'on-secondary-container': '#E8DDFF',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'tertiary-container': '#842225',
+        'on-tertiary-container': '#FFDAD7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F131C',
+        'on-background': '#DFE2EF',
+        'surface': '#0F131C',
+        'surface-dim': '#0A0E17',
+        'surface-bright': '#353943',
+        'surface-container-lowest': '#0A0E17',
+        'surface-container-low': '#181B25',
+        'surface-container': '#1C2029',
+        'surface-container-high': '#262A34',
+        'surface-container-highest': '#31353F',
+        'on-surface': '#DFE2EF',
+        'surface-variant': '#2C303A',
+        'on-surface-variant': '#A8ABB7',
+        'outline': '#737782',
+        'outline-variant': '#31353F',
+        'inverse-surface': '#DFE2EF',
+        'inverse-on-surface': '#181B25',
+        'inverse-primary': '#006C49',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'bullish': '#10B981',
+        'bearish': '#F43F5E',
+        'live-red': '#EF4444',
+        'fib-gold': '#FBBF24',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+        'reaction-float': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'reaction-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'reaction-float': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface relative flex flex-col pb-12">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 px-gutter-md pt-gutter-md pb-gutter-sm bg-surface/85 backdrop-blur-xl border-b border-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../living-chart-theater/LivingChartTheater.html" aria-label="Back to NVDA Living Chart" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Settings &amp; Services</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">NVDA • Level 4</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-md px-gutter-md pt-gutter-md">
+
+      <!-- AI Presenter Preferences -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-secondary">AI Presenter Preferences</h2>
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">On-Chart AI Avatar</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Show Aria-4 beside active candles</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-primary p-1">
+            <span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-on-primary"></span>
+          </button>
+        </div>
+
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Voice Commentary</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Auto-narrate Fib level breaks</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-primary p-1">
+            <span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-on-primary"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Social, Chat & Streaming -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Social &amp; Streaming</h2>
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Floating Reactions</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Display live community emoji stream</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-primary p-1">
+            <span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-on-primary"></span>
+          </button>
+        </div>
+
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Video &amp; Audio Quality</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">1080p60 Low-Latency Stream</span>
+          </div>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-1 rounded-full bg-surface-container-high text-primary font-label text-label-sm">Auto HD</span>
+        </div>
+      </section>
+
+      <!-- Accessibility & Privacy -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Accessibility &amp; Privacy</h2>
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Reduced Motion</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Minimize floating overlays &amp; transitions</span>
+          </div>
+          <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-surface-container-highest p-1">
+            <span class="inline-block h-5 w-5 translate-x-0 rounded-full bg-on-surface-variant"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Connected Services & Future Brokerage -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Connected Services</h2>
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Google &amp; Facebook</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Google connected • Facebook unlinked</span>
+          </div>
+          <a href="../user-profile/UserProfile.html" class="px-gutter-md py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">
+            <span data-design-text-token="label-sm">Manage</span>
+          </a>
+        </div>
+
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Brokerage Connections</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Optional read-only sync (Coming Soon)</span>
+          </div>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Optional</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

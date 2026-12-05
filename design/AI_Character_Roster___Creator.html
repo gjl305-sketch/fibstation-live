@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Character Roster &amp; Creator — Fib Station Live</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="53e85d30129baf12===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002B1B',
+        'secondary': '#CEBDFF',
+        'on-secondary': '#381385',
+        'secondary-container': '#4F319C',
+        'on-secondary-container': '#E8DDFF',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'tertiary-container': '#842225',
+        'on-tertiary-container': '#FFDAD7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F131C',
+        'on-background': '#DFE2EF',
+        'surface': '#0F131C',
+        'surface-dim': '#0A0E17',
+        'surface-bright': '#353943',
+        'surface-container-lowest': '#0A0E17',
+        'surface-container-low': '#181B25',
+        'surface-container': '#1C2029',
+        'surface-container-high': '#262A34',
+        'surface-container-highest': '#31353F',
+        'on-surface': '#DFE2EF',
+        'surface-variant': '#2C303A',
+        'on-surface-variant': '#A8ABB7',
+        'outline': '#737782',
+        'outline-variant': '#31353F',
+        'inverse-surface': '#DFE2EF',
+        'inverse-on-surface': '#181B25',
+        'inverse-primary': '#006C49',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'bullish': '#10B981',
+        'bearish': '#F43F5E',
+        'live-red': '#EF4444',
+        'fib-gold': '#FBBF24',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+        'reaction-float': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'reaction-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'reaction-float': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full bg-surface flex flex-col">
+
+    <!-- Top Studio Header -->
+    <header class="sticky top-0 z-30 px-gutter-md lg:px-gutter-lg py-gutter-sm bg-surface/90 backdrop-blur-xl border-b border-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../living-chart-theater-desktop/LivingChartTheaterDesktop.html" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">NVDA Theater</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">AI Character Roster &amp; Creator</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="toggle-creator-btn" type="button" aria-expanded="true" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-lg shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">Character Creator</span>
+        </button>
+        <a href="../living-chart-theater-desktop/LivingChartTheaterDesktop.html" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg shrink-0">
+          <span data-design-text-token="label-lg">Deploy to Stage</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg p-gutter-md lg:p-gutter-lg max-w-7xl mx-auto w-full">
+
+      <!-- Left/Main: Character Roster & Stage Entry Preview (7 cols) -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Active Roster (8 Agents)</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Select characters as Presenter, Guest, or Debate Participant on the NVDA chart.</p>
+          </div>
+        </div>
+
+        <!-- 8-Character Roster Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <!-- Fibonacci -->
+          <article class="rounded-lg bg-surface-container border border-primary/60 p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_f6aVZhS-m_C8BlB3ZTniMyYq3wOTifD6Krj8L6bXjhgXjFl4qjgc1RBiMNzoFRCG1guHfSo8ihEcx4iyHsKnHvvFlZfNPa_842RJqFbdmByXaJvN0bNVoJ8khCcJopugEpy8NkkZAmAN07pnwZD99V7WSa4nBEFTP4JR0ueyUsnVyu83m_Ks3-D-_pV2euc_HJlZ65qrqlv5S3L9WO6DTVGDzI_v9Lr8R4EIkQ6vDh_ddssmkmjbAlGI" alt="Fibonacci AI" class="w-16 h-20 rounded-md object-cover bg-surface-dim shrink-0" data-stitch-original-src="1ff87f9106e04c15===../../images/ai_char_fibonacci.jpg">
+            <div class="flex flex-col gap-1 flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <a href="../ai-character-profile/AICharacterProfile.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">Fibonacci</span></a>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Presenter</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tier III • Fib &amp; Volume</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Sim +18.4% • 76% Win</span>
+            </div>
+          </article>
+
+          <!-- Data -->
+          <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQXjoTOScqYLlQAzXXRudMx3wCx6p23ePPGjbQ7s98dbszj4HKXCqKddd0RN1zg_ScywGubPrvYJ5U9hCDdvLBFzdejk2sfq44kjYjxFHdsR9q3MEor2qIvBC-acD4Oc-toBdyriDZmOYVqtNuK-Tp9y__WYctVRHFutodrlAIsaDpuMxc_M_Mo8dBfKTct3Cx6RBfCpFtAdWD6kckeQOjYdettks7yoSMk1r3o_4TQ8wlCdk" alt="Data AI" class="w-16 h-20 rounded-md object-cover bg-surface-dim shrink-0" data-stitch-original-src="bc046b44181db95c===../../images/ai_char_data.jpg">
+            <div class="flex flex-col gap-1 flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <a href="../ai-character-profile/AICharacterProfile.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">Data</span></a>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">Guest</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tier II • Order Flow</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Sim +14.2% • 71% Win</span>
+            </div>
+          </article>
+
+          <!-- Fractal -->
+          <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBo7pnPXToB5hAb09F44ObKK2JjU5JvjY58wzftQBadUApQvFmS19hDsfHX-7TRahjutp9SL-Wxez9UXBsP0Zpxh9kPhtheEiOK1D22v9mytdhKyIVxmhqiA-sbRP3EWCfOuZVCzE0V8dNb_tDA77dcWXKQXJVJDkctJ0oXGsjh_pAG3YKElWI_QMUy2j6oFAxts73bn3vxhGWiJUZfwQxiLFjPaFNhUEUhgA-S2ZEBx86UdIaZkdpWzGs" alt="Fractal AI" class="w-16 h-20 rounded-md object-cover bg-surface-dim shrink-0" data-stitch-original-src="87ada1dde3e655b5===../../images/ai_char_fractal.jpg">
+            <div class="flex flex-col gap-1 flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <a href="../ai-character-profile/AICharacterProfile.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">Fractal</span></a>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">Standby</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tier II • Multi-Timeframe</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Sim +12.9% • 69% Win</span>
+            </div>
+          </article>
+
+          <!-- Oracle -->
+          <article class="rounded-lg bg-surface-container border border-secondary/60 p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDK4StHY0OBVETLJq_lqdfZka3n6-M5QoxCdpPUDZech2FoEeWfVwCjF1dz1aadHu5zDXiSmRbVjKSQMIySABVvqoRJTQ5O9MIWC1M7u0Hi_Vl7hUsNtETSQGRNIGdSkEvIQ6H-X8T3Dg3iFBtPDi4ytspT11iaIsAh4xq4LTvafkPKPJwDXeVn5REufILZxClpw1mObiO8ixeNwIZOGMWx16vqBh34eOIRBItAKBtCV1tQ21mhoGBE" alt="Oracle AI" class="w-16 h-20 rounded-md object-cover bg-surface-dim shrink-0" data-stitch-original-src="46e24f1fe639fcc9===../../images/ai_char_oracle.jpg">
+            <div class="flex flex-col gap-1 flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <a href="../ai-character-profile/AICharacterProfile.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">Oracle</span></a>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Debate</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tier III • Catalysts</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">Sim +16.1% • 74% Win</span>
+            </div>
+          </article>
+
+          <!-- Vanguard -->
+          <article class="rounded-lg bg-surface-container border border-tertiary/60 p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeO-1QuXATlwMv49hcoAQljBTy6UNf5sjbV7bQ7W1sKoU6q8m4u06GoGzfT8sxF51v2M6AoD2TaXlwH8hioR2VtjwNj-guMqXHJ1V0Ed_IHtC7F0Qoko-CnsctMPkMqp1hYXujxbHxaEGJIgGvbirIfJs4nMGBkTVUgPGP7ZW5IKm6aqvr3XMbnt8moZGhBOsxJNd7GOx8GObnQfuCa0Bw6340x8-hnutqpHupGk_4iofFk1oRjG07bcGx" alt="Vanguard AI" class="w-16 h-20 rounded-md object-cover bg-surface-dim shrink-0" data-stitch-original-src="141429974395bf00===../../images/ai_char_vanguard.jpg">
+            <div class="flex flex-col gap-1 flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <a href="../ai-character-profile/AICharacterProfile.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">Vanguard</span></a>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Debate</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tier III • Risk &amp; Stops</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary tabular-nums">Max DD 3.1% • 78% Win</span>
+            </div>
+          </article>
+
+          <!-- Aura -->
+          <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAb-tcCRqY5RsWdlt2dmYJzp8cjhcCs2F5zsdeaDN1qoDLzIhBtOzycBhg6r-B58oVa2JcFqQ7pab3ytkpSgS348kTS0Gcu-xf__DxaUdEtyiThVXwmcgH9g9QUSxMbQp7ZpygvOSbkii0ZTcTK82JLqvDGbfPrawR1a_MLa-PukxH4KTIQM7DlXJ5K-2B9G5r7dPvwoaLsvUsv9SrNCWoz31nlvXhWfqBMXngc7cYvW6Kx8df-PA" alt="Aura AI" class="w-16 h-20 rounded-md object-cover bg-surface-dim shrink-0" data-stitch-original-src="3eebfb521416e387===../../images/ai_char_aura.jpg">
+            <div class="flex flex-col gap-1 flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <a href="../ai-character-profile/AICharacterProfile.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">Aura</span></a>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">Guest</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tier II • Sentiment</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Sim +11.5% • 68% Win</span>
+            </div>
+          </article>
+
+          <!-- Jeremiah -->
+          <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_-y1_D9t4vO4U8JOU8K1qqqI4jPfUuS16zjwcYXuFHAIWOePAkA0wsxUTfdI5T85ZFPCEG28nAUEty9oys3T3y7qWMsPRRaD6M2bVVYok7d93iSrUXKThPRulRZZGYDD_wjaiKJ7ta5xygcjTOY6GuWq3dYwtLCnoy2hVFPEyxL7cZuu0uDSMMcrbiL1IQr_fnlBQgy2HrSWyly4vULQwP64DxoboKk5mmOgXbtFxG_8qbNK76LVEP_4E" alt="Jeremiah AI" class="w-16 h-20 rounded-md object-cover bg-surface-dim shrink-0" data-stitch-original-src="05c428304646344f===../../images/ai_char_jeremiah.jpg">
+            <div class="flex flex-col gap-1 flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <a href="../ai-character-profile/AICharacterProfile.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">Jeremiah</span></a>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">Standby</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tier III • Macro Desk</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Sim +15.0% • 72% Win</span>
+            </div>
+          </article>
+
+          <!-- User-Created Custom Agent: Nova-X -->
+          <article class="rounded-lg bg-surface-container border border-fib-gold/60 p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDevQTAjvhDZ7OZSnTUmXzzicIMeTWvLT83FQ672v36uxqDNn_K6hy1sffU1INREoIzAHE72YPEhIFkrp6WuiY2vZQDbxHIc3v5zNTp5dVkkrXWqSTGDUcEfogeMH9b6K6XT6UJ8BJj3LTYSjunA9_FeOsBU8qFc0QhthG0GKK_iZz6SS3T2e_KBzaoz1noNbtL9tvXw0Ni3p5RB286l2wYpqHwptIwoxjiAt8SIAUBxxETpAm8Brj0MnIE6u8B" alt="Nova-X Custom AI" class="w-16 h-20 rounded-md object-cover bg-surface-dim shrink-0" data-stitch-original-src="5745093d4474b2a8===../../images/ai_char_custom_nova.jpg">
+            <div class="flex flex-col gap-1 flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <a href="../ai-character-profile/AICharacterProfile.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">Nova-X</span></a>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container-high text-fib-gold font-label text-label-sm">Custom</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tier IV • User Evolved</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-fib-gold tabular-nums">Sim +22.7% • 79% Win</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Seamless Stage Entry Preview -->
+        <section class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">NON-DISRUPTIVE STAGE ENTRY</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Characters step onto the NVDA candle floor</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Selected presenters walk into the right-side chart lane without resizing candles or blocking price action.</p>
+          </div>
+          <a href="../ai-character-profile/AICharacterProfile.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg shrink-0">
+            <span data-design-text-token="label-lg">View Evolution</span>
+          </a>
+        </section>
+      </section>
+
+      <!-- Right: Expandable AI Character Creator Panel (5 cols) -->
+      <aside id="creator-panel" class="lg:col-span-5 rounded-lg bg-surface-container border border-secondary/40 p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">CUSTOM AGENT BUILDER</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Create AI Character</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Sim Only</span>
+        </div>
+
+        <!-- Avatar & Identity -->
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDevQTAjvhDZ7OZSnTUmXzzicIMeTWvLT83FQ672v36uxqDNn_K6hy1sffU1INREoIzAHE72YPEhIFkrp6WuiY2vZQDbxHIc3v5zNTp5dVkkrXWqSTGDUcEfogeMH9b6K6XT6UJ8BJj3LTYSjunA9_FeOsBU8qFc0QhthG0GKK_iZz6SS3T2e_KBzaoz1noNbtL9tvXw0Ni3p5RB286l2wYpqHwptIwoxjiAt8SIAUBxxETpAm8Brj0MnIE6u8B" alt="Custom Avatar Preview" class="w-16 h-20 rounded-md object-cover border border-fib-gold" data-stitch-original-src="5745093d4474b2a8===../../images/ai_char_custom_nova.jpg">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <label for="agent-name" class="font-label text-label-sm text-on-surface-variant">Agent Name</label>
+            <input id="agent-name" type="text" value="Nova-X" class="w-full rounded-md bg-surface-container-high border border-outline-variant px-gutter-sm py-gutter-xs text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <!-- Personality & Voice -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <label for="agent-personality" class="font-label text-label-sm text-on-surface-variant">Personality</label>
+            <select id="agent-personality" class="rounded-md bg-surface-container-high border border-outline-variant px-gutter-sm py-gutter-xs text-body-md text-on-surface">
+              <option>Sharp Quant</option>
+              <option>Contrarian Skeptic</option>
+              <option>Calm Risk Guard</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="agent-voice" class="font-label text-label-sm text-on-surface-variant">Voice Profile</label>
+            <select id="agent-voice" class="rounded-md bg-surface-container-high border border-outline-variant px-gutter-sm py-gutter-xs text-body-md text-on-surface">
+              <option>Studio Alto</option>
+              <option>Crisp Baritone</option>
+              <option>Synthetic Neutral</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Risk, Aggression & Strategy Sliders -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Risk Tolerance</span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">65%</span></div>
+            <input type="range" min="0" max="100" value="65" aria-label="Risk Tolerance" class="w-full accent-primary">
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Debate Aggression</span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">72%</span></div>
+            <input type="range" min="0" max="100" value="72" aria-label="Debate Aggression" class="w-full accent-secondary">
+          </div>
+        </div>
+
+        <!-- Strategy & Simulated Portfolio -->
+        <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Simulated Portfolio ($100K Paper)</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-fib-gold tabular-nums">Demo</span>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-mono text-mono-sm">NVDA 45%</span>
+            <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-mono text-mono-sm">QQQ 30%</span>
+            <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-mono text-mono-sm">Cash 25%</span>
+          </div>
+        </div>
+
+        <button type="button" class="w-full py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Save &amp; Enter Chart Stage</span>
+        </button>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      const btn = document.getElementById('toggle-creator-btn');
+      const panel = document.getElementById('creator-panel');
+      if (btn && panel) {
+        btn.addEventListener('click', () => {
+          const open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!open));
+          panel.classList.toggle('hidden', open);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

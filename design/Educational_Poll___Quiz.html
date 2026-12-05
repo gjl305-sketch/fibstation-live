@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Educational Poll &amp; Quiz — Fib Station Live</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="53e85d30129baf12===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002B1B',
+        'secondary': '#CEBDFF',
+        'on-secondary': '#381385',
+        'secondary-container': '#4F319C',
+        'on-secondary-container': '#E8DDFF',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'tertiary-container': '#842225',
+        'on-tertiary-container': '#FFDAD7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F131C',
+        'on-background': '#DFE2EF',
+        'surface': '#0F131C',
+        'surface-dim': '#0A0E17',
+        'surface-bright': '#353943',
+        'surface-container-lowest': '#0A0E17',
+        'surface-container-low': '#181B25',
+        'surface-container': '#1C2029',
+        'surface-container-high': '#262A34',
+        'surface-container-highest': '#31353F',
+        'on-surface': '#DFE2EF',
+        'surface-variant': '#2C303A',
+        'on-surface-variant': '#A8ABB7',
+        'outline': '#737782',
+        'outline-variant': '#31353F',
+        'inverse-surface': '#DFE2EF',
+        'inverse-on-surface': '#181B25',
+        'inverse-primary': '#006C49',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'bullish': '#10B981',
+        'bearish': '#F43F5E',
+        'live-red': '#EF4444',
+        'fib-gold': '#FBBF24',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+        'reaction-float': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'reaction-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'reaction-float': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface relative flex flex-col justify-between pb-24">
+
+    <!-- Top Orbital HUD (Matching Shell) -->
+    <header class="sticky top-0 z-30 px-gutter-md pt-gutter-md pb-gutter-sm bg-surface/85 backdrop-blur-xl border-b border-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../living-chart-theater/LivingChartTheater.html" aria-label="Back to Living Chart" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:bg-surface-bright">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bubble_chart</span>
+        </a>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">NVDA</span>
+            <span data-design-text-token="label-sm" class="px-gutter-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">LVL 4</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">$142.84</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-bullish tabular-nums">+3.42%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <span class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-surface-container-high border border-fib-gold/40">
+          <span class="material-symbols-outlined text-[15px] text-fib-gold" aria-hidden="true">toll</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-fib-gold tabular-nums">2,450</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-md px-gutter-md pt-gutter-md">
+
+      <!-- Active Chart-Integrated Poll -->
+      <section class="rounded-lg bg-surface-container border border-secondary/50 p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDV9xMpRhH0fnO-nzS32WJ5CPoTZnDZ8fk9ReOPcvSR81krUz7bkXE0s2Yd2xN1tkUEuwj-McbBdeQVLxbyO6SCIVT7ZpzGOKV6cUTwwW6nfxMGzqHt3VWshDZxdTIRpwOmp9a8Bp9m13oueg2UdIc3wbim7BT_WaIV62Iqh7AUI8MTeXfDlHWBnzfWSu3llWQen47bBnuzPyyfEJyGeHW4nk76Hmix65mDM9MMoz43czdr-KgmOlQqddD1JA" alt="Aria-4 AI" class="w-10 h-10 rounded-full object-cover border border-secondary" data-stitch-original-src="7166f1e53a987b60===../../images/ai_presenter_aria.jpg">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Aria-4 Chart Challenge</span>
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Breakout or fakeout?</h1>
+            </div>
+          </div>
+          <span data-design-text-token="mono-sm" class="px-gutter-sm py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-mono-sm tabular-nums">02:14</span>
+        </div>
+
+        <!-- Mini Candle Context -->
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-sm flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Target Candle: NVDA 5m @ $142.80 (0.786 Fib)</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">+50 Fib Coins</span>
+        </div>
+
+        <!-- Voting Options -->
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" class="w-full text-left rounded-md bg-primary/15 border border-primary p-gutter-sm flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Confirmed Breakout (&gt; $143.20)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">68%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+              <div class="h-full bg-primary" style="width: 68%"></div>
+            </div>
+          </button>
+
+          <button type="button" class="w-full text-left rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-1 hover:border-bearish">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Liquidity Fakeout (&lt; $142.10)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">32%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+              <div class="h-full bg-bearish" style="width: 32%"></div>
+            </div>
+          </button>
+        </div>
+
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+          Demo preview: Fib Coins and promotional rewards shown are illustrative examples, not guaranteed payments.
+        </p>
+      </section>
+
+      <!-- Accuracy, Streak & Achievements -->
+      <section class="grid grid-cols-3 gap-gutter-sm">
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col items-center gap-1">
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">74%</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Accuracy</span>
+        </div>
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col items-center gap-1">
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-fib-gold tabular-nums">6d</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Streak</span>
+        </div>
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col items-center gap-1">
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-secondary tabular-nums">#14</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Rank</span>
+        </div>
+      </section>
+
+      <!-- Community Leaderboard -->
+      <section class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Session Leaderboard</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Top Analysts</span>
+        </div>
+        <div class="flex items-center justify-between py-1 border-b border-outline-variant/50">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-fib-gold tabular-nums">1</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKdGofOOqM0-NHw8W-8cSAAq9a5SHGH2OqycmPCi9Ciy2zf1pdSnkGvtB_XCygp4_FR9thQVsIjjgU22D9VSGk3v8RCMhRJyDzgifRRufBGED77iytsoJYjd-A0WWeX5cFDecF4G7FZh_ZTE1zpA7R2X1NrDiZZy_SSy54naPiFVI-YA1q1LIRo3oLTLk6LPz3j2pCKXNMxBz2BtHVqtJis4V9egw5-iJe_PAm15VpUZMyBgWJ6j-H" alt="Elena Vance" class="w-7 h-7 rounded-full object-cover" data-stitch-original-src="97179d46038588b9===../../images/creator_elena.jpg">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Elena Vance</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">92% • 840 FC</span>
+        </div>
+        <div class="flex items-center justify-between py-1">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJ8N1ZRHUuQZbqNVKF-Gn_uo1_so5bqkXr69U2utfTmDRIm4vNrIXUJ971O4v7MHtuc8rev0IkygwCAB9cKmQtHlqeZyOVZumws1A4jl8QMfj_OKbAYMjX3jNSGpGu5J9g5hY_F5lI8DGb5JbDw_mGnJwIGPQYTMjVqmvmW34HUSwBi9t_LA89SuAlZ71WnE71cse3kMkcbZz4I1D9vXAjhuK8x60mZEUr_Uh42oNS3uDwAY7KK9eZMA" alt="Marcus Chen" class="w-7 h-7 rounded-full object-cover" data-stitch-original-src="77571d628df94f47===../../images/creator_marcus.jpg">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Marcus Chen</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">86% • 710 FC</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Orbital Navigation -->
+    <nav aria-label="Level Four Navigation" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-40 rounded-full bg-surface-container-high/90 backdrop-blur-xl border border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5 gap-1">
+      <a href="../living-chart-theater/LivingChartTheater.html" class="flex flex-col items-center justify-center py-1 rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">candlestick_chart</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Chart</span>
+      </a>
+      <a href="../expanded-chat/ExpandedChat.html" class="flex flex-col items-center justify-center py-1 rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">forum</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Chat</span>
+      </a>
+      <a href="../video-carousel/VideoCarousel.html" class="flex flex-col items-center justify-center py-1 rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">video_library</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Media</span>
+      </a>
+      <a href="../live-broadcast/LiveBroadcast.html" class="flex flex-col items-center justify-center py-1 rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span>
+      </a>
+      <a href="../educational-poll/EducationalPoll.html" aria-current="page" class="flex flex-col items-center justify-center py-1 rounded-full bg-primary text-on-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">quiz</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Quiz</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

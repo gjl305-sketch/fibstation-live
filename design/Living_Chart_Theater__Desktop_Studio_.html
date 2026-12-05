@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Living Chart Theater (Desktop Studio) — Fib Station Live</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="53e85d30129baf12===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002B1B',
+        'secondary': '#CEBDFF',
+        'on-secondary': '#381385',
+        'secondary-container': '#4F319C',
+        'on-secondary-container': '#E8DDFF',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'tertiary-container': '#842225',
+        'on-tertiary-container': '#FFDAD7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F131C',
+        'on-background': '#DFE2EF',
+        'surface': '#0F131C',
+        'surface-dim': '#0A0E17',
+        'surface-bright': '#353943',
+        'surface-container-lowest': '#0A0E17',
+        'surface-container-low': '#181B25',
+        'surface-container': '#1C2029',
+        'surface-container-high': '#262A34',
+        'surface-container-highest': '#31353F',
+        'on-surface': '#DFE2EF',
+        'surface-variant': '#2C303A',
+        'on-surface-variant': '#A8ABB7',
+        'outline': '#737782',
+        'outline-variant': '#31353F',
+        'inverse-surface': '#DFE2EF',
+        'inverse-on-surface': '#181B25',
+        'inverse-primary': '#006C49',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'bullish': '#10B981',
+        'bearish': '#F43F5E',
+        'live-red': '#EF4444',
+        'fib-gold': '#FBBF24',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+        'reaction-float': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'reaction-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'reaction-float': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full bg-surface flex flex-col">
+
+    <!-- Top Studio Orbital Header -->
+    <header class="sticky top-0 z-30 px-gutter-lg py-gutter-sm bg-surface/90 backdrop-blur-xl border-b border-outline-variant/60 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../featured-rooms/FeaturedRooms.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:bg-surface-bright">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bubble_chart</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Bubble Universe</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">NVDA • NVIDIA Corp</span>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">LEVEL 4 LIVE</span>
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">$142.84</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-bullish tabular-nums">+3.42%</span>
+        </div>
+      </div>
+
+      <nav aria-label="Studio Destinations" class="flex items-center gap-gutter-xs">
+        <a href="../featured-rooms/FeaturedRooms.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface font-label text-label-lg hover:bg-surface-bright"><span data-design-text-token="label-lg">Rooms</span></a>
+        <a href="../creator-studio-desktop/CreatorStudioDesktop.html" class="px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-lg inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sensors</span>
+          <span data-design-text-token="label-lg">Creator Studio</span>
+        </a>
+        <a href="../broadcast-distribution/BroadcastDistribution.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface font-label text-label-lg hover:bg-surface-bright"><span data-design-text-token="label-lg">Distribution</span></a>
+        <button id="desktop-clean-btn" type="button" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+          <span data-design-text-token="label-lg">Clean Chart</span>
+        </button>
+        <a href="../user-profile/UserProfile.html" aria-label="User Profile" class="w-9 h-9 rounded-full overflow-hidden border border-primary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUXuu1Wdya1tI58YsdcAS3s4n5B-fBB_ItCGAUSM_DY11Z8dl7jdkoi_601g8GgM9p4vYUf4_JbJyp8JmjAS_TVvKj_NpmbhMyZUbgxBXyBzpK9oBWIxUO0Mu4vomdxKj0WYcix8fQqhAJTmVqkfR9Tv6rm916XDSrtPSN7yydGZU8MJMjJjQs1u6ens2F4Cg9ocsVp5fU62FEbLJN09uQe-xU4aSXkU3F7dWtxBfxxB7L-UjktdVlhUo" alt="Alex Rivera" class="w-full h-full object-cover" data-stitch-original-src="7e00b23399ea0ef1===../../images/user_avatar_alex.jpg">
+        </a>
+      </nav>
+    </header>
+
+    <!-- Main Studio Grid: Dominant Living Chart Stage + Expandable Right Social Rail -->
+    <main class="flex-1 grid grid-cols-12 gap-gutter-md p-gutter-lg">
+
+      <!-- Left/Center: Dominant Living Candlestick Stage (8 cols) -->
+      <section class="col-span-8 flex flex-col gap-gutter-md">
+        <!-- Timeframe + 5 AI Agent Cast Bar -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" class="px-gutter-md py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm"><span data-design-text-token="label-sm">1m</span></button>
+            <button type="button" class="px-gutter-md py-1 rounded-full bg-primary text-on-primary font-label text-label-sm"><span data-design-text-token="label-sm">5m</span></button>
+            <button type="button" class="px-gutter-md py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm"><span data-design-text-token="label-sm">15m</span></button>
+            <button type="button" class="px-gutter-md py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm"><span data-design-text-token="label-sm">1H</span></button>
+            <button type="button" class="px-gutter-md py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm"><span data-design-text-token="label-sm">4H</span></button>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Stage Cast:</span>
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Fibonacci</span>
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Oracle</span>
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Vanguard</span>
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">Jeremiah</span>
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">Aura</span>
+          </div>
+        </div>
+
+        <!-- Living Candlestick Theater Canvas -->
+        <div class="relative rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden min-h-[540px] flex flex-col justify-between p-gutter-md">
+          <svg viewBox="0 0 820 400" class="w-full h-[380px]" role="img" aria-label="NVDA widescreen candlestick chart with multi-agent AI presenters">
+            <defs>
+              <linearGradient id="deskGlow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10B981" stop-opacity="0.18"></stop>
+                <stop offset="100%" stop-color="#0A0E17" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="820" height="400" fill="url(#deskGlow)"></rect>
+
+            <!-- Fib Levels -->
+            <line x1="20" y1="54" x2="800" y2="54" stroke="#CEBDFF" stroke-width="1" stroke-dasharray="6 4" opacity="0.6"></line>
+            <text x="24" y="46" fill="#CEBDFF" font-family="Space Mono, monospace" font-size="11">1.000 • $144.90 (Resistance)</text>
+
+            <line x1="20" y1="136" x2="800" y2="136" stroke="#4EDEA3" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.85"></line>
+            <text x="24" y="128" fill="#4EDEA3" font-family="Space Mono, monospace" font-size="11">0.786 • $142.80 (Breakout Pivot)</text>
+
+            <line x1="20" y1="244" x2="800" y2="244" stroke="#737782" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"></line>
+            <text x="24" y="236" fill="#A8ABB7" font-family="Space Mono, monospace" font-size="11">0.618 • $141.20 (Golden Support)</text>
+
+            <!-- Candlesticks -->
+            <line x1="60" y1="250" x2="60" y2="310" stroke="#10B981" stroke-width="2"></line><rect x="52" y="262" width="16" height="36" rx="2" fill="#10B981"></rect>
+            <line x1="100" y1="240" x2="100" y2="290" stroke="#F43F5E" stroke-width="2"></line><rect x="92" y="250" width="16" height="24" rx="2" fill="#F43F5E"></rect>
+            <line x1="140" y1="218" x2="140" y2="275" stroke="#10B981" stroke-width="2"></line><rect x="132" y="226" width="16" height="32" rx="2" fill="#10B981"></rect>
+            <line x1="180" y1="194" x2="180" y2="244" stroke="#10B981" stroke-width="2"></line><rect x="172" y="202" width="16" height="28" rx="2" fill="#10B981"></rect>
+            <line x1="220" y1="200" x2="220" y2="255" stroke="#F43F5E" stroke-width="2"></line><rect x="212" y="210" width="16" height="28" rx="2" fill="#F43F5E"></rect>
+            <line x1="260" y1="176" x2="260" y2="225" stroke="#10B981" stroke-width="2"></line><rect x="252" y="184" width="16" height="30" rx="2" fill="#10B981"></rect>
+            <line x1="300" y1="180" x2="300" y2="216" stroke="#F43F5E" stroke-width="2"></line><rect x="292" y="188" width="16" height="16" rx="2" fill="#F43F5E"></rect>
+            <line x1="340" y1="158" x2="340" y2="204" stroke="#10B981" stroke-width="2"></line><rect x="332" y="168" width="16" height="26" rx="2" fill="#10B981"></rect>
+            <!-- Breakout Candle -->
+            <line x1="380" y1="108" x2="380" y2="194" stroke="#4EDEA3" stroke-width="2.5"></line><rect x="371" y="124" width="18" height="58" rx="2" fill="#4EDEA3"></rect>
+            <circle cx="380" cy="136" r="14" fill="none" stroke="#4EDEA3" stroke-width="2" opacity="0.9"></circle>
+            <!-- Annotation Ray from Fibonacci -->
+            <path d="M 465 186 Q 422 156 394 140" fill="none" stroke="#4EDEA3" stroke-width="1.8" stroke-dasharray="4 4"></path>
+          </svg>
+
+          <!-- Full-Body AI Presenters Physically Positioned Among the Candlesticks -->
+          <div class="desktop-overlay absolute right-6 top-20 flex items-end gap-gutter-sm pointer-events-auto">
+            <div class="flex flex-col items-center w-28">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_f6aVZhS-m_C8BlB3ZTniMyYq3wOTifD6Krj8L6bXjhgXjFl4qjgc1RBiMNzoFRCG1guHfSo8ihEcx4iyHsKnHvvFlZfNPa_842RJqFbdmByXaJvN0bNVoJ8khCcJopugEpy8NkkZAmAN07pnwZD99V7WSa4nBEFTP4JR0ueyUsnVyu83m_Ks3-D-_pV2euc_HJlZ65qrqlv5S3L9WO6DTVGDzI_v9Lr8R4EIkQ6vDh_ddssmkmjbAlGI" alt="Fibonacci AI" class="w-28 h-44 object-contain mix-blend-lighten" data-stitch-original-src="1ff87f9106e04c15===../../images/ai_char_fibonacci.jpg">
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Fibonacci</span>
+            </div>
+            <div class="flex flex-col items-center w-24">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDK4StHY0OBVETLJq_lqdfZka3n6-M5QoxCdpPUDZech2FoEeWfVwCjF1dz1aadHu5zDXiSmRbVjKSQMIySABVvqoRJTQ5O9MIWC1M7u0Hi_Vl7hUsNtETSQGRNIGdSkEvIQ6H-X8T3Dg3iFBtPDi4ytspT11iaIsAh4xq4LTvafkPKPJwDXeVn5REufILZxClpw1mObiO8ixeNwIZOGMWx16vqBh34eOIRBItAKBtCV1tQ21mhoGBE" alt="Oracle AI" class="w-24 h-40 object-contain mix-blend-lighten" data-stitch-original-src="46e24f1fe639fcc9===../../images/ai_char_oracle.jpg">
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Oracle</span>
+            </div>
+            <div class="flex flex-col items-center w-24">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeO-1QuXATlwMv49hcoAQljBTy6UNf5sjbV7bQ7W1sKoU6q8m4u06GoGzfT8sxF51v2M6AoD2TaXlwH8hioR2VtjwNj-guMqXHJ1V0Ed_IHtC7F0Qoko-CnsctMPkMqp1hYXujxbHxaEGJIgGvbirIfJs4nMGBkTVUgPGP7ZW5IKm6aqvr3XMbnt8moZGhBOsxJNd7GOx8GObnQfuCa0Bw6340x8-hnutqpHupGk_4iofFk1oRjG07bcGx" alt="Vanguard AI" class="w-24 h-40 object-contain mix-blend-lighten" data-stitch-original-src="141429974395bf00===../../images/ai_char_vanguard.jpg">
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Vanguard</span>
+            </div>
+          </div>
+
+          <!-- Live Multi-Agent Conversation Strip -->
+          <div class="desktop-overlay grid grid-cols-3 gap-gutter-sm z-10">
+            <div class="rounded-md bg-surface-container/90 backdrop-blur-xl border border-primary/40 p-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Fibonacci (Breakout)</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">&#34;0.786 Fib at $142.80 cleared on 2.4x volume—targeting $144.90.&#34;</p>
+            </div>
+            <div class="rounded-md bg-surface-container/90 backdrop-blur-xl border border-secondary/40 p-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Oracle (Catalyst)</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">&#34;Price leads news here—watch if institutional flow confirms.&#34;</p>
+            </div>
+            <div class="rounded-md bg-surface-container/90 backdrop-blur-xl border border-tertiary/40 p-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-tertiary">Vanguard (Risk)</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">&#34;Invalidation sits at $141.90; size positions for 1.8% ATR.&#34;</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Swipeable Media Carousel Strip -->
+        <section class="desktop-overlay rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiqndPkVE0fXj9A0B6acbVAhof0HAM_0yN_luI_Z65F0HC7cVivaMpf6TuIF38-5-YaKwr36SwYTv8zO1O1p-dQS_tRwq93BZQ9It5AU41ZI0vmK7D73NRIZgZBO6zyTML16hP4MjDIcjIbq9hKdUiNbusDNtuD_0M50T0s0ajjF0xl_xJ02O-Ly13vVhxkr-8f0bxxbtg9Jj60u9RxTNI5z--GdTup2hqMmoTH03nhIr0OQdXi-oXWqw" alt="NVDA Forecast" class="w-28 h-16 rounded-md object-cover" data-stitch-original-src="50002e1ad42074ae===../../images/video_thumb_fib.jpg">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">TICKER MEDIA CAROUSEL • NVDA</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">0.786 Pivot Breakdown &amp; Creator Replays</h2>
+            </div>
+          </div>
+          <a href="../video-carousel/VideoCarousel.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Open Media Stage</span>
+          </a>
+        </section>
+      </section>
+
+      <!-- Right: Expandable Social, Poll & Sentiment Rail (4 cols) -->
+      <aside class="desktop-overlay col-span-4 flex flex-col gap-gutter-md">
+        <!-- Community Poll -->
+        <section class="rounded-lg bg-surface-container border border-secondary/40 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Live Chart Poll</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">02:14</span>
+          </div>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Breakout or fakeout at $142.80?</h2>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between"><span data-design-text-token="label-sm" class="font-label text-label-sm text-bullish">68% Breakout</span><span data-design-text-token="label-sm" class="font-label text-label-sm text-tertiary">32% Fakeout</span></div>
+            <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden flex"><div class="h-full bg-bullish" style="width: 68%"></div><div class="h-full bg-bearish" style="width: 32%"></div></div>
+          </div>
+        </section>
+
+        <!-- Live Community Chat -->
+        <section class="flex-1 rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Live Community (4.8K)</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-fib-gold">Pinned Q&amp;A</span>
+            </div>
+            <div class="rounded-md bg-surface-container p-gutter-sm border border-fib-gold/40">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><span class="font-label text-fib-gold">@SarahTrades:</span> Dark-pool prints above $143?</p>
+            </div>
+            <div class="flex items-start gap-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKdGofOOqM0-NHw8W-8cSAAq9a5SHGH2OqycmPCi9Ciy2zf1pdSnkGvtB_XCygp4_FR9thQVsIjjgU22D9VSGk3v8RCMhRJyDzgifRRufBGED77iytsoJYjd-A0WWeX5cFDecF4G7FZh_ZTE1zpA7R2X1NrDiZZy_SSy54naPiFVI-YA1q1LIRo3oLTLk6LPz3j2pCKXNMxBz2BtHVqtJis4V9egw5-iJe_PAm15VpUZMyBgWJ6j-H" alt="Elena Vance" class="w-7 h-7 rounded-full object-cover" data-stitch-original-src="97179d46038588b9===../../images/creator_elena.jpg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant"><span class="font-label text-on-surface">Elena Vance:</span> Watching $143.15 flip to support.</p>
+            </div>
+            <div class="flex items-start gap-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJ8N1ZRHUuQZbqNVKF-Gn_uo1_so5bqkXr69U2utfTmDRIm4vNrIXUJ971O4v7MHtuc8rev0IkygwCAB9cKmQtHlqeZyOVZumws1A4jl8QMfj_OKbAYMjX3jNSGpGu5J9g5hY_F5lI8DGb5JbDw_mGnJwIGPQYTMjVqmvmW34HUSwBi9t_LA89SuAlZ71WnE71cse3kMkcbZz4I1D9vXAjhuK8x60mZEUr_Uh42oNS3uDwAY7KK9eZMA" alt="Marcus Chen" class="w-7 h-7 rounded-full object-cover" data-stitch-original-src="77571d628df94f47===../../images/creator_marcus.jpg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant"><span class="font-label text-on-surface">Marcus Chen:</span> Weekly 145C IV up 4%.</p>
+            </div>
+          </div>
+
+          <form class="flex items-center gap-gutter-xs">
+            <input type="text" placeholder="Join the NVDA debate..." class="flex-1 rounded-full bg-surface-container-high border border-outline-variant px-gutter-md py-gutter-xs text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="button" aria-label="Send message" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            </button>
+          </form>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      const btn = document.getElementById('desktop-clean-btn');
+      const overlays = document.querySelectorAll('.desktop-overlay');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const isClean = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!isClean));
+          overlays.forEach(el => el.classList.toggle('hidden', !isClean));
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

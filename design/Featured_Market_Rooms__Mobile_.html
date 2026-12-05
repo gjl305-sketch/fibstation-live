@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Featured Market Rooms (Mobile) — Fib Station Live</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="53e85d30129baf12===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002B1B',
+        'secondary': '#CEBDFF',
+        'on-secondary': '#381385',
+        'secondary-container': '#4F319C',
+        'on-secondary-container': '#E8DDFF',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'tertiary-container': '#842225',
+        'on-tertiary-container': '#FFDAD7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F131C',
+        'on-background': '#DFE2EF',
+        'surface': '#0F131C',
+        'surface-dim': '#0A0E17',
+        'surface-bright': '#353943',
+        'surface-container-lowest': '#0A0E17',
+        'surface-container-low': '#181B25',
+        'surface-container': '#1C2029',
+        'surface-container-high': '#262A34',
+        'surface-container-highest': '#31353F',
+        'on-surface': '#DFE2EF',
+        'surface-variant': '#2C303A',
+        'on-surface-variant': '#A8ABB7',
+        'outline': '#737782',
+        'outline-variant': '#31353F',
+        'inverse-surface': '#DFE2EF',
+        'inverse-on-surface': '#181B25',
+        'inverse-primary': '#006C49',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'bullish': '#10B981',
+        'bearish': '#F43F5E',
+        'live-red': '#EF4444',
+        'fib-gold': '#FBBF24',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+        'reaction-float': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'reaction-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'reaction-float': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface relative flex flex-col pb-12">
+
+    <header class="sticky top-0 z-30 px-gutter-md pt-gutter-md pb-gutter-sm bg-surface/85 backdrop-blur-xl border-b border-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../living-chart-theater/LivingChartTheater.html" aria-label="Back to NVDA Living Chart" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Featured Live Rooms</h1>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Rotating</span>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-md px-gutter-md pt-gutter-md">
+      <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1">
+        <button type="button" class="px-gutter-md py-1 rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0"><span data-design-text-token="label-sm">All</span></button>
+        <button type="button" class="px-gutter-md py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm shrink-0"><span data-design-text-token="label-sm">Gainers</span></button>
+        <button type="button" class="px-gutter-md py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm shrink-0"><span data-design-text-token="label-sm">Losers</span></button>
+        <button type="button" class="px-gutter-md py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm shrink-0"><span data-design-text-token="label-sm">Options</span></button>
+      </div>
+
+      <a href="../living-chart-theater/LivingChartTheater.html" class="rounded-lg bg-surface-container border border-primary/50 p-gutter-md flex flex-col gap-1">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">MOMENTUM GAINER</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-bullish tabular-nums">+3.42%</span>
+        </div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">NVDA • $142.84</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Fibonacci, Oracle &amp; Vanguard • 4.8K live</p>
+      </a>
+
+      <a href="../living-chart-theater/LivingChartTheater.html" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-1">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-tertiary">BIGGEST LOSER</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary tabular-nums">-4.18%</span>
+        </div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">TSLA • $248.10</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Vanguard + Aura sentiment • 3.1K live</p>
+      </a>
+
+      <a href="../living-chart-theater/LivingChartTheater.html" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-1">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">OPTIONS ANALYSIS</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-bullish tabular-nums">+2.85%</span>
+        </div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">AMD • $164.50</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Elena Vance + Jeremiah • 2.2K live</p>
+      </a>
+    </main>
+  </div>
+
+
+</body></html>

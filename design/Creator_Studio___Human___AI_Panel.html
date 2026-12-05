@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio — Human &amp; AI Panel — Fib Station Live</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="53e85d30129baf12===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002B1B',
+        'secondary': '#CEBDFF',
+        'on-secondary': '#381385',
+        'secondary-container': '#4F319C',
+        'on-secondary-container': '#E8DDFF',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'tertiary-container': '#842225',
+        'on-tertiary-container': '#FFDAD7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F131C',
+        'on-background': '#DFE2EF',
+        'surface': '#0F131C',
+        'surface-dim': '#0A0E17',
+        'surface-bright': '#353943',
+        'surface-container-lowest': '#0A0E17',
+        'surface-container-low': '#181B25',
+        'surface-container': '#1C2029',
+        'surface-container-high': '#262A34',
+        'surface-container-highest': '#31353F',
+        'on-surface': '#DFE2EF',
+        'surface-variant': '#2C303A',
+        'on-surface-variant': '#A8ABB7',
+        'outline': '#737782',
+        'outline-variant': '#31353F',
+        'inverse-surface': '#DFE2EF',
+        'inverse-on-surface': '#181B25',
+        'inverse-primary': '#006C49',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'bullish': '#10B981',
+        'bearish': '#F43F5E',
+        'live-red': '#EF4444',
+        'fib-gold': '#FBBF24',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+        'reaction-float': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'reaction-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'reaction-float': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full bg-surface flex flex-col">
+
+    <!-- Studio Header -->
+    <header class="px-gutter-lg py-gutter-sm bg-surface/90 backdrop-blur-xl border-b border-outline-variant/60 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../living-chart-theater-desktop/LivingChartTheaterDesktop.html" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Theater</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Creator Studio • NVDA Show</h1>
+          <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">ON AIR</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../broadcast-distribution/BroadcastDistribution.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cast</span>
+          <span data-design-text-token="label-lg">3 External Destinations</span>
+        </a>
+        <button type="button" class="px-gutter-lg py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-lg">
+          <span data-design-text-token="label-lg">End Broadcast</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 grid grid-cols-12 gap-gutter-md p-gutter-lg">
+      <!-- Center Stage: Shared Chart + Mixed Human & AI Panel (8 cols) -->
+      <section class="col-span-8 flex flex-col gap-gutter-md">
+        <div class="relative rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-md min-h-[420px] flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Screen Share: NVDA 5m Chart</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">REC 00:24:18</span>
+          </div>
+
+          <!-- Mixed Human + AI Panel on Stage -->
+          <div class="grid grid-cols-4 gap-gutter-sm mt-auto">
+            <div class="rounded-md bg-surface-container border border-primary p-gutter-sm flex flex-col items-center gap-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKdGofOOqM0-NHw8W-8cSAAq9a5SHGH2OqycmPCi9Ciy2zf1pdSnkGvtB_XCygp4_FR9thQVsIjjgU22D9VSGk3v8RCMhRJyDzgifRRufBGED77iytsoJYjd-A0WWeX5cFDecF4G7FZh_ZTE1zpA7R2X1NrDiZZy_SSy54naPiFVI-YA1q1LIRo3oLTLk6LPz3j2pCKXNMxBz2BtHVqtJis4V9egw5-iJe_PAm15VpUZMyBgWJ6j-H" alt="Host Elena Vance" class="w-16 h-16 rounded-full object-cover" data-stitch-original-src="97179d46038588b9===../../images/creator_elena.jpg">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elena Vance</span>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">HOST</span>
+            </div>
+            <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-sm flex flex-col items-center gap-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJ8N1ZRHUuQZbqNVKF-Gn_uo1_so5bqkXr69U2utfTmDRIm4vNrIXUJ971O4v7MHtuc8rev0IkygwCAB9cKmQtHlqeZyOVZumws1A4jl8QMfj_OKbAYMjX3jNSGpGu5J9g5hY_F5lI8DGb5JbDw_mGnJwIGPQYTMjVqmvmW34HUSwBi9t_LA89SuAlZ71WnE71cse3kMkcbZz4I1D9vXAjhuK8x60mZEUr_Uh42oNS3uDwAY7KK9eZMA" alt="Guest Marcus Chen" class="w-16 h-16 rounded-full object-cover" data-stitch-original-src="77571d628df94f47===../../images/creator_marcus.jpg">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Marcus Chen</span>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">GUEST</span>
+            </div>
+            <div class="rounded-md bg-surface-container border border-secondary p-gutter-sm flex flex-col items-center gap-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_f6aVZhS-m_C8BlB3ZTniMyYq3wOTifD6Krj8L6bXjhgXjFl4qjgc1RBiMNzoFRCG1guHfSo8ihEcx4iyHsKnHvvFlZfNPa_842RJqFbdmByXaJvN0bNVoJ8khCcJopugEpy8NkkZAmAN07pnwZD99V7WSa4nBEFTP4JR0ueyUsnVyu83m_Ks3-D-_pV2euc_HJlZ65qrqlv5S3L9WO6DTVGDzI_v9Lr8R4EIkQ6vDh_ddssmkmjbAlGI" alt="Fibonacci AI" class="w-16 h-16 rounded-full object-cover" data-stitch-original-src="1ff87f9106e04c15===../../images/ai_char_fibonacci.jpg">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Fibonacci</span>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">AI GUEST</span>
+            </div>
+            <div class="rounded-md bg-surface-container border border-secondary p-gutter-sm flex flex-col items-center gap-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDK4StHY0OBVETLJq_lqdfZka3n6-M5QoxCdpPUDZech2FoEeWfVwCjF1dz1aadHu5zDXiSmRbVjKSQMIySABVvqoRJTQ5O9MIWC1M7u0Hi_Vl7hUsNtETSQGRNIGdSkEvIQ6H-X8T3Dg3iFBtPDi4ytspT11iaIsAh4xq4LTvafkPKPJwDXeVn5REufILZxClpw1mObiO8ixeNwIZOGMWx16vqBh34eOIRBItAKBtCV1tQ21mhoGBE" alt="Oracle AI" class="w-16 h-16 rounded-full object-cover" data-stitch-original-src="46e24f1fe639fcc9===../../images/ai_char_oracle.jpg">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Oracle</span>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">AI GUEST</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Hardware & Stage Controls -->
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mic</span>
+              <span data-design-text-token="label-lg">Mic On</span>
+            </button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">videocam</span>
+              <span data-design-text-token="label-lg">Camera</span>
+            </button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">present_to_all</span>
+              <span data-design-text-token="label-lg">Share Chart</span>
+            </button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">radio_button_checked</span>
+              <span data-design-text-token="label-lg">Recording</span>
+            </button>
+          </div>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Invite Guest</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Rail: Invite AI Presenters + Chat Moderation (4 cols) -->
+      <aside class="col-span-4 flex flex-col gap-gutter-md">
+        <section class="rounded-lg bg-surface-container border border-secondary/40 p-gutter-md flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Invite AI Presenters to Stage</h2>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" class="px-gutter-sm py-1 rounded-full bg-primary text-on-primary font-label text-label-sm"><span data-design-text-token="label-sm">Fibonacci (On)</span></button>
+            <button type="button" class="px-gutter-sm py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm"><span data-design-text-token="label-sm">Oracle (On)</span></button>
+            <button type="button" class="px-gutter-sm py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm"><span data-design-text-token="label-sm">+ Vanguard</span></button>
+            <button type="button" class="px-gutter-sm py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm"><span data-design-text-token="label-sm">+ Jeremiah</span></button>
+            <button type="button" class="px-gutter-sm py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm"><span data-design-text-token="label-sm">+ Aura</span></button>
+          </div>
+        </section>
+
+        <section class="flex-1 rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Chat Moderation Queue</h2>
+          <div class="rounded-md bg-surface-container p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">@TraderJoe: Ask Vanguard about VIX?</p>
+            <button type="button" class="px-2 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm"><span data-design-text-token="label-sm">Pin</span></button>
+          </div>
+          <div class="rounded-md bg-surface-container p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">@DeltaFlow: Volume spike at 14:20!</p>
+            <button type="button" class="px-2 py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm"><span data-design-text-token="label-sm">Allow</span></button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+
+</body></html>

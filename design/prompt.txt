@@ -1,0 +1,1 @@
+keep it as close as possible with full features and provider and api agnostics, google oauth You can hotlink images from the html
