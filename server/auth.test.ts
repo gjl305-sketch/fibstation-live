@@ -59,7 +59,8 @@ test('production OAuth requires stable configuration and keeps navigation local'
       assert.equal(consent.searchParams.get('code_challenge_method'), 'S256');
 
       const cookie = response.headers.get('set-cookie');
-      assert.ok(cookie?.startsWith('fib_oauth_tx='));
+      assert.ok(cookie);
+      assert.ok(cookie.startsWith('fib_oauth_tx='));
       assert.match(cookie, /;\s*Secure\b/);
       assert.match(cookie, /;\s*HttpOnly\b/);
       assert.match(cookie, /;\s*SameSite=Lax\b/);
