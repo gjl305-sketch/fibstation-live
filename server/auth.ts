@@ -21,9 +21,10 @@ const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 const TX_TTL_MS = 10 * 60 * 1000; // 10 minutes to complete the OAuth round trip
 
 let ephemeralSecret: string | null = null;
-function sessionSecret(): string {
+function sessionSecret(): string | null {
   const fromEnv = (process.env.SESSION_SECRET || '').trim();
   if (fromEnv) return fromEnv;
+  if (process.env.NODE_ENV === 'production') return null;
   if (!ephemeralSecret) {
     ephemeralSecret = crypto.randomBytes(32).toString('hex');
     console.warn(
@@ -34,19 +35,19 @@ function sessionSecret(): string {
   return ephemeralSecret;
 }
 
-function sign(payload: object): string {
+function sign(payload: object, secret: string): string {
   const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
-  const sig = crypto.createHmac('sha256', sessionSecret()).update(body).digest('base64url');
+  const sig = crypto.createHmac('sha256', secret).update(body).digest('base64url');
   return `${body}.${sig}`;
 }
 
-function verify<T>(token: string | undefined): T | null {
+function verify<T>(token: string | undefined, secret: string): T | null {
   if (!token) return null;
   const dot = token.lastIndexOf('.');
   if (dot <= 0) return null;
   const body = token.slice(0, dot);
   const sig = token.slice(dot + 1);
-  const expected = crypto.createHmac('sha256', sessionSecret()).update(body).digest('base64url');
+  const expected = crypto.createHmac('sha256', secret).update(body).digest('base64url');
   const sigBuf = Buffer.from(sig);
   const expBuf = Buffer.from(expected);
   if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) return null;
@@ -75,7 +76,7 @@ function parseCookies(req: Request): Record<string, string> {
 }
 
 function isSecureRequest(req: Request): boolean {
-  if (req.secure) return true;
+  if (process.env.NODE_ENV === 'production' || req.secure) return true;
   const appUrl = (process.env.APP_URL || '').trim();
   return appUrl.startsWith('https://');
 }
@@ -110,8 +111,11 @@ interface TxPayload {
 
 /** Returns the signed-in user for a request, or null when signed out. */
 export function getSessionUser(req: Request): SessionUser | null {
+  if (!baseUrl(req)) return null;
+  const secret = sessionSecret();
+  if (!secret) return null;
   const cookies = parseCookies(req);
-  const payload = verify<SessionPayload>(cookies[SESSION_COOKIE]);
+  const payload = verify<SessionPayload>(cookies[SESSION_COOKIE], secret);
   if (!payload || typeof payload.exp !== 'number' || Date.now() > payload.exp) return null;
   return {
     provider: payload.provider,
@@ -122,17 +126,30 @@ export function getSessionUser(req: Request): SessionUser | null {
   };
 }
 
-function baseUrl(req: Request): string {
-  const appUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
-  if (appUrl) return appUrl;
-  return `${req.protocol}://${req.get('host')}`;
+function baseUrl(req: Request): string | null {
+  const appUrl = (process.env.APP_URL || '').trim();
+  const production = process.env.NODE_ENV === 'production';
+  const host = req.get('host');
+  if (!appUrl && (production || !host)) return null;
+  try {
+    const url = new URL(appUrl || `${req.protocol}://${host}`);
+    if (url.protocol !== 'https:' && (production || url.protocol !== 'http:')) return null;
+    if (url.username || url.password || url.pathname !== '/' || url.search || url.hash) return null;
+    return url.origin;
+  } catch {
+    return null;
+  }
 }
 
-function sanitizeReturnTo(raw: unknown): string {
-  if (typeof raw !== 'string') return '/';
-  // Only same-site absolute paths — never protocol-relative or full URLs.
-  if (!raw.startsWith('/') || raw.startsWith('//')) return '/';
-  return raw;
+function sanitizeReturnTo(raw: unknown, origin: string): string {
+  if (typeof raw !== 'string' || !raw.startsWith('/') || raw.startsWith('//')) return '/';
+  try {
+    const target = new URL(raw, origin);
+    if (target.origin !== origin || target.pathname.startsWith('//')) return '/';
+    return target.pathname + target.search + target.hash;
+  } catch {
+    return '/';
+  }
 }
 
 function pkcePair(): { verifier: string; challenge: string } {
@@ -143,12 +160,18 @@ function pkcePair(): { verifier: string; challenge: string } {
 
 export function registerAuthRoutes(app: Express) {
   // Which sign-on providers exist and whether each is configured.
-  app.get('/api/auth/providers', (_req, res) => {
-    res.json({ providers: listAuthProviders() });
+  app.get('/api/auth/providers', (req, res) => {
+    const ready = Boolean(baseUrl(req) && sessionSecret());
+    const providers = listAuthProviders().map((provider) => ({
+      ...provider,
+      configured: provider.configured && ready,
+    }));
+    res.set('Cache-Control', 'no-store').json({ providers });
   });
 
   // Step 1: bounce the browser to the provider's consent screen.
   app.get('/auth/:provider/login', (req, res) => {
+    res.set('Cache-Control', 'no-store');
     let provider;
     try {
       provider = getAuthProvider(String(req.params.provider));
@@ -156,9 +179,11 @@ export function registerAuthRoutes(app: Express) {
       res.status(404).json({ error: `Unknown auth provider: ${req.params.provider}` });
       return;
     }
-    if (!provider.configured) {
+    const origin = baseUrl(req);
+    const secret = sessionSecret();
+    if (!provider.configured || !origin || !secret) {
       res.status(503).json({
-        error: `${provider.name} sign-on is not configured. Set the provider credentials in the server environment (see docs/google-sign-on.md).`,
+        error: `${provider.name} sign-on is not configured. See docs/google-sign-on.md for server configuration.`,
       });
       return;
     }
@@ -167,11 +192,11 @@ export function registerAuthRoutes(app: Express) {
       provider: provider.id,
       state: crypto.randomBytes(24).toString('base64url'),
       codeVerifier: verifier,
-      returnTo: sanitizeReturnTo(req.query.next),
+      returnTo: sanitizeReturnTo(req.query.next, origin),
       exp: Date.now() + TX_TTL_MS,
     };
-    setCookie(req, res, TX_COOKIE, sign(tx), TX_TTL_MS);
-    const redirectUri = `${baseUrl(req)}/auth/${provider.id}/callback`;
+    setCookie(req, res, TX_COOKIE, sign(tx, secret), TX_TTL_MS);
+    const redirectUri = `${origin}/auth/${provider.id}/callback`;
     res.redirect(
       provider.authorizeUrl({ redirectUri, state: tx.state, codeChallenge: challenge })
     );
@@ -179,6 +204,7 @@ export function registerAuthRoutes(app: Express) {
 
   // Step 2: the provider redirects back here with a code.
   app.get('/auth/:provider/callback', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
     const fail = (reason: string) => {
       clearCookie(req, res, TX_COOKIE);
       res.redirect(`/?auth_error=${encodeURIComponent(reason)}`);
@@ -190,12 +216,18 @@ export function registerAuthRoutes(app: Express) {
       res.status(404).json({ error: `Unknown auth provider: ${req.params.provider}` });
       return;
     }
+    const origin = baseUrl(req);
+    const secret = sessionSecret();
+    if (!provider.configured || !origin || !secret) {
+      fail('not_configured');
+      return;
+    }
     if (typeof req.query.error === 'string') {
       fail(req.query.error);
       return;
     }
     const cookies = parseCookies(req);
-    const tx = verify<TxPayload>(cookies[TX_COOKIE]);
+    const tx = verify<TxPayload>(cookies[TX_COOKIE], secret);
     if (!tx || tx.provider !== provider.id || Date.now() > tx.exp) {
       fail('session_expired');
       return;
@@ -209,7 +241,7 @@ export function registerAuthRoutes(app: Express) {
       return;
     }
     try {
-      const redirectUri = `${baseUrl(req)}/auth/${provider.id}/callback`;
+      const redirectUri = `${origin}/auth/${provider.id}/callback`;
       const { accessToken } = await provider.exchangeCode({
         code: req.query.code,
         redirectUri,
@@ -222,8 +254,8 @@ export function registerAuthRoutes(app: Express) {
         exp: Date.now() + SESSION_TTL_MS,
       };
       clearCookie(req, res, TX_COOKIE);
-      setCookie(req, res, SESSION_COOKIE, sign(session), SESSION_TTL_MS);
-      res.redirect(tx.returnTo);
+      setCookie(req, res, SESSION_COOKIE, sign(session, secret), SESSION_TTL_MS);
+      res.redirect(sanitizeReturnTo(tx.returnTo, origin));
     } catch (err) {
       console.error('[auth] callback failed:', err instanceof Error ? err.message : err);
       fail('exchange_failed');
@@ -232,6 +264,7 @@ export function registerAuthRoutes(app: Express) {
 
   // Current session, for the client.
   app.get('/api/auth/me', (req, res) => {
+    res.set('Cache-Control', 'no-store');
     const user = getSessionUser(req);
     if (!user) {
       res.status(401).json({ user: null });
@@ -241,6 +274,7 @@ export function registerAuthRoutes(app: Express) {
   });
 
   app.post('/api/auth/logout', (req, res) => {
+    res.set('Cache-Control', 'no-store');
     clearCookie(req, res, SESSION_COOKIE);
     res.json({ ok: true });
   });
