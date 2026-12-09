@@ -47,6 +47,7 @@ test('production OAuth requires stable configuration and keeps navigation local'
     const sameOriginPath = '/rooms?tab=active#latest';
     for (const [target, expected] of [
       [sameOriginPath, sameOriginPath],
+      ['/rooms/filter/../watch?sort=new#latest', '/rooms/watch?sort=new#latest'],
       ['https://elsewhere.example.invalid/', '/'],
     ]) {
       const response = await login(target);
