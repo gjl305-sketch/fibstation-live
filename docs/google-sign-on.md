@@ -27,11 +27,16 @@ variables only (see `.env.example`):
 | --- | --- |
 | `GOOGLE_CLIENT_ID` | OAuth client ID from Google Cloud Console |
 | `GOOGLE_CLIENT_SECRET` | OAuth client secret (server-side only, never share it in chat) |
-| `SESSION_SECRET` | Long random string used to sign session cookies |
-| `APP_URL` | Public base URL of the app — the OAuth callback is `{APP_URL}/auth/google/callback` |
+| `SESSION_SECRET` | Stable, high-entropy string used to sign session cookies. Use the same value on each production instance. |
+| `APP_URL` | Public origin of the app. Set an HTTPS origin in production. The OAuth callback is `{APP_URL}/auth/google/callback`. |
 
-If the Google variables are missing, the login route returns `503` and the
-app shows "Sign-on not configured" instead of a button.
+Production sign-on requires both Google variables, a stable signing secret and
+an HTTPS app origin. If any requirement is missing, the login route returns
+`503` and the app shows "Sign-on not configured". Public pages remain available.
+A callback made while sign-on is unavailable returns to the app with
+`not_configured`. Production authentication cookies always use Secure,
+HttpOnly and SameSite=Lax. Local development may use an ephemeral signing
+secret and a localhost HTTP origin.
 
 ## Owner setup: create the Google OAuth client (one time, ~5 minutes)
 
@@ -86,7 +91,10 @@ must never be pasted into chat or committed to the repo.
 5. Click **Sign out** → the chip returns to the sign-in button and
    `/api/auth/me` returns `401`.
 
-Failure redirects land on `/?auth_error=<reason>` — common reasons:
+The server validates the return path against the app origin when it starts and
+completes a sign-in. Session responses use `Cache-Control: no-store`.
+
+Failure redirects land on `/?auth_error=<reason>`. Common reasons include
 `access_denied` (user cancelled on Google's screen), `state_mismatch` or
 `session_expired` (transaction cookie missing/expired — sign-in took more
 than 10 minutes or cookies are blocked), `exchange_failed` (usually a
